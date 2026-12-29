@@ -1,10 +1,5 @@
-WEBSITE-ENTWURF "DIE LEINWAND"
+WEBSITE "DIE LEINWAND"
 
 So oeffnest du ihn unter Windows:
 1. ZIP-Datei rechtsklicken und "Alle extrahieren..." waehlen.
 2. Im entpackten Ordner "Website-Entwurf.html" doppelklicken. Die Seite oeffnet sich im Browser (Edge, Chrome oder Firefox).
-
-Hinweise:
-- Die ganze Seite steckt mit allen Bildern in dieser einen Datei. Das Oeffnen kann ein paar Sekunden dauern.
-- Fuer die Schriften braucht der Browser Internet. Ohne Internet funktioniert alles, nur die Schrift sieht anders aus.
-- Am Handy: Datei aus der ZIP in der Dateien-App entpacken und mit dem Browser oeffnen.
