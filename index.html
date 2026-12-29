@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Leinwand</title>
+<meta name="description" content="Malerei und Zeichnung in Öl, Acryl, Aquarell, Gouache, Linoldruck, Fineliner und Bleistift: Werke, Entstehung vom ersten Strich an, Auftragsarbeiten und Anfragen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<script>
+{const m=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!m&&'IntersectionObserver' in window)document.documentElement.classList.add('pre')}
+</script>
+<style>
+/* Palette and typography for the studio-inspired layout. */
+:root{color-scheme:light only;
+--bg:#f7e4e8;--band:#efd2d9;--paper:#fdf5f6;
+--ink:#2a1720;--mute:#6b4553;--line:#dcb3bf;
+--rose:#a3294f;--onrose:#fff;--dot:#d62e3a;
+--shadow:0 1px 2px #5a213a22,0 18px 40px -18px #5a213a55;
+--serif:"Archivo",system-ui,sans-serif;--sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Bodoni Moda","Didot","Bodoni 72",serif;--sig:"Mrs Saint Delafield","Brush Script MT",cursive}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--rose);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(40px,5.4vw,64px)}
+h3{font-size:30px}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,120px)}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--rose);background:var(--rose);color:var(--onrose);font:500 16px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:color-mix(in oklab,var(--rose) 86%,var(--ink));color:var(--onrose)}
+.btn.ghost{background:transparent;color:var(--rose)}
+.btn.ghost:hover{background:color-mix(in oklab,var(--rose) 10%,transparent);color:var(--rose)}
+/* Site header and navigation. */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;min-height:76px}
+.sig{font:400 46px/1 var(--sig);text-decoration:none;padding:10px 4px 0;white-space:nowrap}
+.nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
+.nav a:hover{text-decoration:underline}
+/* Interactive hero canvas and artwork. */
+.wall{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start;padding-block:clamp(28px,5vw,72px) clamp(40px,6vw,88px)}
+.frame{background:var(--paper);padding:clamp(12px,2.2vw,30px);box-shadow:var(--shadow)}
+.frame img{width:100%;height:auto}
+.wall .big{grid-row:span 2}
+.wall{row-gap:24px}
+.intro h1{font-size:clamp(38px,4.6vw,58px);margin-bottom:22px}
+.intro p{color:var(--mute)}
+.intro .btn{margin-top:8px}
+.wall .small{margin-top:clamp(8px,3vw,40px);width:86%;justify-self:end}
+.label{margin-top:14px;font-size:14px;color:var(--mute);line-height:1.45}
+.label b{font-weight:500;color:var(--ink);font-family:var(--serif);font-size:19px;font-style:italic}
+/* Brush-shaped reveal for images. */
+.pre .reveal{-webkit-mask:var(--brush) 100% 0/320% 100% no-repeat;mask:var(--brush) 100% 0/320% 100% no-repeat;transition:-webkit-mask-position 1.25s cubic-bezier(.6,.05,.25,1),mask-position 1.25s cubic-bezier(.6,.05,.25,1)}
+.pre .reveal.in{-webkit-mask-position:0 0;mask-position:0 0}
+/* Animated brush dividers. */
+.stroke{display:block;width:min(100%,1100px);height:clamp(38px,6vw,76px);margin:0 auto;color:var(--rose)}
+.stroke .draw{stroke-dasharray:1;stroke-dashoffset:0}
+.pre .stroke .draw{stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.5,0,.2,1)}
+.pre .stroke.in .draw{stroke-dashoffset:0}
+/* Artwork gallery and filters. */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:15px var(--sans);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px);align-items:end}
+.work{margin:0;position:relative}
+.work.w7{grid-column:span 7}.work.w5{grid-column:span 5}.work.w4{grid-column:span 4}.work.w8{grid-column:span 8}
+.work[hidden]{display:none}
+.open{all:unset;display:block;cursor:zoom-in;width:100%}
+.open:focus-visible .frame{outline:2px solid var(--rose);outline-offset:4px}
+.open:hover+figcaption b{color:var(--rose)}
+.status{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;flex:none}
+.s-frei::before{border:1.5px solid var(--rose)}
+.s-verkauft::before{background:var(--dot)}
+.s-privat::before{background:var(--mute);width:10px;height:2px;border-radius:1px}
+.s-arbeit::before{border:1.5px dashed var(--mute)}
+.slot{aspect-ratio:1/1;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:24px;border:1.5px dashed var(--line);background:color-mix(in oklab,var(--paper) 50%,transparent)}
+.slot.wide{aspect-ratio:5/4}
+.legend{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:var(--mute)}
+/* Full-size artwork viewer. */
+dialog{border:0;padding:0;max-width:min(1180px,96vw);width:100%;max-height:94vh;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:color-mix(in oklab,#1d1317 72%,transparent)}
+.lb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);max-height:94vh}
+.stage{position:relative;overflow:hidden;background:var(--paper);display:grid;place-items:center;min-height:320px;cursor:zoom-in;touch-action:pan-y}
+.stage img{height:auto;width:auto;max-width:100%;max-height:88vh;transition:transform .35s ease}
+.stage.zoom{cursor:zoom-out}
+.stage.zoom img{transform:scale(2.6)}
+.info{padding:clamp(24px,3vw,44px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.info h3{font-size:clamp(32px,3vw,42px)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:4px 0 8px;font-size:15px}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.lbbar{display:flex;gap:8px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+.icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-grid;place-items:center;cursor:pointer}
+.icon:hover{border-color:var(--rose);color:var(--rose)}
+.x{position:absolute;top:12px;right:12px;z-index:2}
+.hint{position:absolute;left:12px;bottom:12px;font-size:13px;background:color-mix(in oklab,var(--bg) 85%,transparent);padding:4px 10px;border-radius:999px}
+/* Artwork process section. */
+.making{background:var(--band)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(32px,5vw,64px)}
+.pin{position:sticky;top:96px;align-self:start}
+.pin .frame{position:relative;aspect-ratio:3/4;padding:0;border:clamp(12px,2vw,24px) solid var(--paper)}
+.pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.pin img.on{opacity:1}
+.step{min-height:68vh;display:flex;flex-direction:column;justify-content:center;padding-block:24px;opacity:.38;transition:opacity .4s}
+.step.on{opacity:1}
+.step .when{font-size:15px;color:var(--mute);margin-bottom:6px}
+.step h3{margin-bottom:14px}
+.step .mob{display:none}
+.compare{margin-top:clamp(56px,8vw,104px)}
+.ba{position:relative;margin-top:24px;--p:50%;max-width:720px;aspect-ratio:3/4;margin-inline:auto;border:clamp(12px,2vw,24px) solid var(--paper);box-shadow:var(--shadow);overflow:hidden;background:var(--paper)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--paper);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--p);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 10px #0004;pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba:has(input:focus-visible) .knob{outline:2px solid var(--rose);outline-offset:3px}
+.tag{position:absolute;top:14px;padding:4px 12px;border-radius:999px;font-size:14px;background:color-mix(in oklab,var(--paper) 88%,transparent);color:var(--ink);pointer-events:none}
+.tag.l{left:14px}.tag.r{right:14px}
+.thought{max-width:820px;margin:clamp(56px,8vw,104px) auto 0;text-align:center}
+.thought blockquote{margin:0;font:italic clamp(26px,3.2vw,38px)/1.25 var(--serif);text-wrap:balance}
+.thought p{margin:18px auto 0;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+/* Exhibition details. */
+.shows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.show{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,3fr) minmax(0,2fr);gap:12px clamp(20px,4vw,56px);padding-block:clamp(28px,4vw,44px);border-bottom:1px solid var(--line);align-items:start}
+.date{font:400 clamp(34px,4vw,52px)/1 var(--serif);white-space:nowrap}
+.date small{display:block;font:15px/1.6 var(--sans);color:var(--mute);margin-top:8px}
+.show h3{margin-bottom:10px}
+.show .slot{aspect-ratio:3/2}
+/* Artist introduction. */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about .slot{aspect-ratio:4/5}
+.about h2{margin-bottom:24px}
+.facts2{display:flex;gap:10px 32px;flex-wrap:wrap;margin-top:24px;font-size:15px;color:var(--mute)}
+/* Contact details and inquiry form. */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.contact h2{margin-bottom:24px}
+.ways{display:grid;gap:14px;margin-top:28px}
+.ways a,.ways span{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px;align-content:start}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:15px;color:var(--mute)}
+input,textarea,select{font:16px/1.4 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
+.sent{grid-column:1/-1;font-size:15px;color:var(--rose);min-height:1.6em;margin:0}
+footer{border-top:1px solid var(--line);padding-block:36px 48px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+footer .sig{font-size:38px;color:var(--ink)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){
+.wall{grid-template-columns:minmax(0,1fr)}
+.wall .big{grid-row:auto}
+.intro{order:-1}
+.wall .small{width:72%}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.work.w7,.work.w5,.work.w4,.work.w8{grid-column:span 2}
+.work.half{grid-column:span 1}
+.work.desk{display:none}
+.grid{align-items:start}
+.slot{font-size:14px;padding:12px}
+.story{grid-template-columns:minmax(0,1fr)}
+.pin{display:none}
+.step{min-height:0;opacity:1;padding-block:20px}
+.step .mob{display:block;margin-bottom:22px;border:12px solid var(--paper);box-shadow:var(--shadow);aspect-ratio:3/4;width:100%;object-fit:cover}
+.show{grid-template-columns:minmax(0,1fr)}
+.about,.contact{grid-template-columns:minmax(0,1fr)}
+.lb{grid-template-columns:minmax(0,1fr);overflow:auto}
+.stage img{max-height:62vh}
+}
+@media(max-width:560px){
+body{font-size:16px}
+.top .wrap{padding-block:6px 0}
+.sig{font-size:40px}
+.nav{gap:0 18px;overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:4px;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+.nav a{flex:none}
+form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+
+:root{--bg:#fbf1f3;--band:#f5e1e6}
+h1,h2,h3{font-weight:800;font-stretch:72%;letter-spacing:-.01em;line-height:.98;text-transform:none}
+h2{font-size:clamp(48px,6.4vw,88px)}
+h3{font-weight:700;font-stretch:85%;font-size:28px}
+.sig{font:italic 400 30px/1 var(--disp);padding-top:0;letter-spacing:-.01em}
+footer .sig{font-size:30px}
+.label b{font-family:var(--sans);font-style:normal;font-weight:700;font-stretch:85%;font-size:18px}
+.thought blockquote{font:italic 400 clamp(30px,4vw,52px)/1.15 var(--disp);letter-spacing:-.01em}
+.date{font-weight:800;font-stretch:72%}
+.paint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);padding-block:clamp(24px,4vw,64px) clamp(56px,7vw,110px)}
+.name{grid-column:1/-1;grid-row:1;font:italic 400 clamp(72px,13vw,200px)/.86 var(--disp);letter-spacing:-.045em;margin:0;align-self:start;position:relative;z-index:3;padding-top:.08em;pointer-events:none}
+.name span{display:block;padding-left:.9em}
+.hero .pic{grid-column:8/13;grid-row:2/4;margin:clamp(-110px,-7vw,-40px) 0 0;position:relative;z-index:2}
+.hero .lead{grid-column:1/7;grid-row:2;margin-top:clamp(40px,6vw,96px)}
+.hero .lead p{font-size:clamp(18px,1.6vw,22px);max-width:30ch}
+.hero .lead p b{font-weight:700}
+@media(max-width:860px){.name{grid-column:1/-1}.hero .pic{grid-column:2/-1;grid-row:2;margin-top:-20px}.hero .lead{grid-column:1/-1;grid-row:3}}
+.vs{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--ink);box-shadow:0 6px 20px #0003}
+.vs a{color:var(--bg);text-decoration:none;font:500 14px var(--sans);min-width:44px;min-height:40px;display:grid;place-items:center;padding:0 12px;border-radius:999px}
+.vs a[aria-current]{background:var(--bg);color:var(--ink)}
+.vs a:hover{color:var(--bg);background:color-mix(in oklab,var(--bg) 20%,transparent)}
+.vs a[aria-current]:hover{color:var(--ink);background:var(--bg)}
+@media(max-width:600px){.has-paint>.paint{display:none}}
+
+/* Process stories on the home page. */
+.stories{display:grid;gap:clamp(24px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
+.sc{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.sc:has(a:focus-visible){outline:2px solid var(--rose);outline-offset:8px}
+.pair{position:relative;padding:0 18% 12% 0}
+.pair .f2{position:absolute;right:0;bottom:0;width:48%}
+.pair .frame{box-shadow:var(--shadow)}
+.sc h3{font-size:clamp(30px,3vw,40px);margin:6px 0 14px}
+.sc h3 a{text-decoration:none}
+.sc h3 a::after{content:"";position:absolute;inset:0}
+.sc:hover h3 a{color:var(--rose)}
+.more{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--rose);color:var(--rose);font-weight:500;margin-top:8px}
+.sc:hover .more{background:var(--rose);color:var(--onrose)}
+.soon{display:flex;align-items:center;gap:16px;padding:22px 24px;border:1.5px dashed var(--line);color:var(--mute);font-size:15px}
+/* Layout for a full artwork process story. */
+.mo .name{font-size:clamp(60px,10.5vw,168px)}
+.mo .name span{padding-left:1.2em}
+.mo-facts{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0 0 24px;font-size:15px}
+.mo-facts dt{color:var(--mute)}.mo-facts dd{margin:0}
+.back{grid-column:1/-1;margin:0 0 8px;font-size:15px}
+.mo .back{grid-row:1}.mo .name{grid-row:2}.mo .hero .pic{grid-row:3/5}.mo .hero .lead{grid-row:3}
+.prose .pull{font-size:clamp(30px,4vw,54px);line-height:1.12}
+.prose{max-width:720px}
+.prose h2{margin-bottom:24px}
+.prose p{font-size:clamp(17px,1.4vw,19px);line-height:1.7}
+.pull{font:italic 400 clamp(30px,4vw,54px)/1.12 var(--disp);letter-spacing:-.01em;margin:clamp(32px,5vw,64px) 0;max-width:20ch;text-wrap:balance}
+.details{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:clamp(32px,5vw,64px);align-items:start}
+.details figure{margin:0}
+.details img{width:100%;height:auto;box-shadow:var(--shadow)}
+.details figcaption{margin-top:12px;font-size:15px;color:var(--mute);max-width:46ch}
+.details figcaption b{display:block;color:var(--ink);font-weight:700;font-stretch:85%;font-size:18px}
+.d1{grid-column:1/8}.d2{grid-column:8/13;margin-top:18%}.d3{grid-column:2/7}.d4{grid-column:7/12;margin-top:-6%}
+.atelier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:28px}
+.atelier .slot{aspect-ratio:4/5}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
+.ask p{margin:12px 0 0}
+.ask .btns{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.sc{grid-template-columns:minmax(0,1fr)}.details{grid-template-columns:minmax(0,1fr)}.d1,.d2,.d3,.d4{grid-column:auto;margin-top:0}.atelier{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ask{grid-template-columns:minmax(0,1fr)}.mo .name span{padding-left:.5em}.mo .hero .pic{grid-row:3;margin-top:20px}.mo .hero .lead{grid-row:4}.mo .name{font-size:clamp(46px,13vw,64px)}}
+html{color-scheme:light only!important;background:#fbf1f3}
+
+/* Canvas painting interaction. */
+main{position:relative}
+main>section>.wrap{position:relative;z-index:1}
+.thread{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+#wall{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.art{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f6eee8;cursor:crosshair;touch-action:pan-y}
+.art img,.art canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art .final{opacity:0;transition:opacity .9s ease}
+.easel.done .final{opacity:1}
+.easel .frame{box-shadow:0 2px 4px #5a213a22,0 34px 60px -28px #5a213a88}
+.cap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0 12px;margin-top:12px}
+.meter{font-size:15px;color:var(--mute)}
+.meter b{font:inherit;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.signed{font:400 46px/1 "Mrs Saint Delafield","Brush Script MT",cursive;white-space:nowrap;margin-left:auto;padding:10px 8px 0 12px;clip-path:inset(0 100% 0 0);transition:clip-path 1.5s cubic-bezier(.5,0,.3,1) .6s}
+.easel.done .signed{clip-path:inset(0 0 0 0)}
+.hero .btn.ghost{background:var(--paper)}
+.hero .btn.ghost:hover{background:#fbe3ea}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wallrow{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:15px}
+.dabs{display:flex;gap:2px;align-items:center}
+.dab{display:inline-block;background:var(--c);border-radius:58% 42% 55% 45%/48% 60% 40% 52%;box-shadow:inset -2px -3px 0 #0000001c,inset 2px 2px 0 #ffffff45}
+.dabbtn{width:44px;height:44px;border:0;background:none;padding:7px;cursor:pointer;border-radius:50%}
+.dabbtn .dab{display:block;width:100%;height:100%}
+.dabbtn:nth-child(even) .dab{rotate:70deg}
+.dabbtn[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.dabbtn:hover{box-shadow:inset 0 0 0 2px var(--line)}
+.dabbtn[aria-pressed=true]:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.nav a .dab{width:8px;height:8px;margin-right:8px;flex:none;box-shadow:none;opacity:.6}
+.cur{position:fixed;left:0;top:0;width:var(--s,64px);height:var(--s,64px);margin:calc(var(--s,64px)/-2) 0 0 calc(var(--s,64px)/-2);border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:opacity .2s,width .2s,height .2s,margin .2s}
+.cur.on{opacity:.65}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.work{isolation:isolate}
+.wp{position:absolute;left:-7%;top:-4%;width:114%;height:92%;z-index:-1;pointer-events:none;overflow:visible}
+.pal{display:inline-flex;gap:4px;vertical-align:middle;margin-left:14px}
+.pal .dab{width:15px;height:15px}
+.pal .dab:nth-child(even){rotate:80deg}
+.facts .pal{margin-left:0}
+@media(min-width:861px){.hero .easel{grid-row:1/4;margin-top:clamp(8px,2.4vw,44px)}}
+@media(max-width:860px){.hero .easel{max-width:430px;width:100%;justify-self:center}.signed{font-size:38px}.wp{left:-4%;width:108%}}
+
+/* Exhibition images and process controls. */
+.showpics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.work.w3{grid-column:span 3}.work.w6{grid-column:span 6}
+@media(max-width:860px){.work.w3,.work.w6{grid-column:span 2}.work.half{grid-column:span 1}}
+.portrait{padding:0;border:clamp(10px,1.6vw,20px) solid var(--paper)}
+.portrait img{width:100%;height:auto}
+.mtabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(24px,3vw,40px)}
+.mtab{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:5px 16px 5px 5px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.mtab img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.mtab:hover{border-color:var(--rose)}
+.mtab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(24px,3vw,40px)}
+.mkview{margin:0}
+.mkview .frame{padding:clamp(10px,1.6vw,20px)}
+.mkstage{position:relative;width:100%;max-height:72vh;margin-inline:auto;background:#eee6e0;overflow:hidden}
+.mkstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.mkbar{display:flex;align-items:center;gap:14px;margin-top:16px}
+.mkbar input{flex:1;accent-color:var(--rose);min-height:44px}
+.mkd{font-size:14px;color:var(--mute);min-width:11em;text-align:right;font-variant-numeric:tabular-nums}
+#mkplay .pa{display:none}#mkplay.on .pa{display:inline}#mkplay.on .pl{display:none}
+.mkinfo h3{font-size:clamp(30px,3vw,40px);margin:6px 0 14px}
+.auftrag{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4vw,64px);align-items:start;margin:clamp(24px,3vw,40px) 0 clamp(48px,7vw,96px);padding:clamp(20px,3vw,36px);background:var(--paper);box-shadow:var(--shadow)}
+.auftrag h3{font-size:clamp(28px,2.6vw,36px);margin-bottom:14px}
+.media{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.media{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
+.mcard{all:unset;display:grid;gap:2px;cursor:zoom-in;width:100%;font-size:14px;color:var(--mute);line-height:1.35}
+.mcard img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;margin-bottom:8px;box-shadow:0 1px 2px #5a213a22,0 10px 20px -12px #5a213a66}
+.mcard b{color:var(--ink);font-weight:700;font-stretch:85%;font-size:17px}
+.mcard:hover b{color:var(--rose)}
+.mcard:focus-visible img{outline:2px solid var(--rose);outline-offset:3px}
+@media(max-width:860px){.mk,.auftrag{grid-template-columns:minmax(0,1fr)}.mkd{min-width:0}.media{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
+
+/* Artwork gallery cards. */
+#werke .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:clamp(36px,5vw,60px);align-items:start}
+#werke .gcard{margin:0;background:var(--paper);padding:clamp(14px,2vw,26px);position:relative}
+#werke .open{all:unset;display:block;cursor:zoom-in;width:100%}
+#werke .frame{aspect-ratio:auto;border:0;padding:0;outline:0;box-shadow:none;background:none}
+#werke .frame img{display:block;width:100%;height:auto}
+#werke .label{margin-top:14px;font-size:13px;line-height:1.5;color:var(--mute)}
+#werke .label b{font-size:16px;font-weight:700;color:var(--ink);font-family:var(--sans);font-stretch:85%}
+#werke .status{margin-top:4px}
+#werke .status::before{width:9px;height:9px}
+#werke .s-frei::before{background:transparent;border:1.2px solid var(--ink)}
+#werke .s-privat::before{background:var(--mute);width:9px;height:1.5px;border-radius:1px}
+#werke .s-verkauft::before{background:#b8323a;border:0}
+#werke .pal{display:inline-flex;margin-left:12px;vertical-align:middle}
+#werke .pal .dab{width:11px;height:11px;margin-right:3px;opacity:1;box-shadow:none}
+#werke .open:hover+figcaption b{color:var(--rose)}
+@media (max-width:760px){
+  #werke .grid{grid-template-columns:1fr}
+  #werke .gcard{grid-column:1 / -1 !important;grid-row:auto !important;margin-top:0 !important}
+}
+
+/* Reveal the process section as it enters view. */
+#entstehung.mk-stage{background:transparent;position:relative;isolation:isolate;overflow:hidden}
+#entstehung.mk-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--band);clip-path:inset(0 0 0 0);transition:clip-path 1.6s cubic-bezier(.6,.05,.25,1)}
+html.mk-js #entstehung.mk-stage:not(.mk-in)::before{clip-path:inset(0 100% 0 0)}
+html.mk-js #t-making{clip-path:inset(-20% 0 -20% 0);transition:clip-path 1.2s .45s cubic-bezier(.6,.05,.25,1)}
+html.mk-js #entstehung.mk-stage:not(.mk-in) #t-making{clip-path:inset(-20% 100% -20% 0)}
+html.mk-js #entstehung.mk-stage .wrap>*:not(h2){transition:opacity .9s .9s ease,transform .9s .9s ease}
+html.mk-js #entstehung.mk-stage:not(.mk-in) .wrap>*:not(h2){opacity:0;transform:translateY(18px)}
+@media (prefers-reduced-motion: reduce){
+  #entstehung.mk-stage::before,html.mk-js #t-making,html.mk-js #entstehung.mk-stage .wrap>*:not(h2){transition:none !important}
+  html.mk-js #entstehung.mk-stage:not(.mk-in)::before,html.mk-js #entstehung.mk-stage:not(.mk-in) #t-making,html.mk-js #entstehung.mk-stage:not(.mk-in) .wrap>*:not(h2){clip-path:none;opacity:1;transform:none}
+}
+
+/* Fine rules and brush accents. */
+.hero #wall{opacity:.72}
+#werke .head{padding-bottom:clamp(18px,2.4vw,28px);border-bottom:1px solid var(--line)}
+#werke .label{border-top:1px solid var(--line);padding-top:12px}
+#werke h2::after,#entstehung h2::after,#ausstellungen h2::after,#ueber h2::after,#kontakt h2::after{
+  content:"";display:block;width:clamp(48px,7vw,82px);height:5px;margin-top:18px;
+  border-radius:55% 45% 48% 52%;background:var(--rose);transform:rotate(-1.5deg)
+}
+
+/* Keep the viewer animation gentle and respect reduced-motion settings. */
+#lb[open] .lb{animation:artwork-enter .38s cubic-bezier(.2,.75,.25,1) both}
+#lb[open]::backdrop{animation:backdrop-enter .24s ease-out both}
+@keyframes artwork-enter{
+  from{opacity:0;transform:translateY(16px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes backdrop-enter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #lb[open] .lb,#lb[open]::backdrop{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="sig" href="#start" aria-label="Laura Stocker, zur Startseite">Laura Stocker</a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#werke"><i class="dab" style="--c:#c93f6e" aria-hidden="true"></i>Werke</a>
+      <a href="#entstehung"><i class="dab" style="--c:#e0b04a" aria-hidden="true"></i>Entstehung</a>
+      <a href="#ausstellungen"><i class="dab" style="--c:#9a7bb4" aria-hidden="true"></i>Ausstellungen</a>
+      <a href="#ueber"><i class="dab" style="--c:#8fa88b" aria-hidden="true"></i>Über mich</a>
+      <a href="#kontakt"><i class="dab" style="--c:#f0aac0" aria-hidden="true"></i>Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="start">
+  <section class="hero" aria-labelledby="t-start">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1 class="name" id="t-start">Laura <span>Stocker</span></h1>
+      <figure class="pic easel" id="easel">
+        <div class="frame"><div class="art" id="art">
+          <img src="bilder/bild-01.jpg" width="960" height="1280" alt="Die echte Vorzeichnung auf der Leinwand: eine Frau mit erhobenem Kopf, die Hand an den Lippen, in feinen Bleistiftlinien. Beim Übermalen erscheint das fertige Ölbild in dunklem Braun und Creme.">
+          <canvas id="paint" aria-hidden="true"></canvas>
+          <img class="final" id="final" src="bilder/bild-02.jpg" width="960" height="1280" alt="">
+        </div></div>
+        <figcaption class="cap"><span class="label"><b>Prinzessin</b><br><span class="meter"><b id="pct">0</b> % gemalt</span></span><span class="signed" aria-hidden="true">Laura Stocker</span></figcaption>
+      </figure>
+      <div class="lead">
+        <p><b>Malerei und Zeichnung.</b> Das hier ist die echte Vorzeichnung zu „Prinzessin“. Streich mit Maus oder Finger darüber und mal das Bild fertig.</p>
+        <div class="tools"><a class="btn" href="#werke">Werke ansehen</a><button class="btn ghost" type="button" id="finish">Für mich fertig malen</button></div>
+        <p class="sr" role="status" id="say"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="werke" class="band" aria-labelledby="t-werke">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="t-werke">Werke</h2>
+          <p class="mute" style="margin:12px 0 0">Ein Klick öffnet jedes Bild groß, mit Zoom bis in den Pinselstrich.</p>
+        </div>
+        <div class="filter" role="group" aria-label="Werke filtern">
+          <button class="chip" type="button" data-filter="alle" aria-pressed="true">Alle Werke</button>
+          <button class="chip" type="button" data-filter="frei" aria-pressed="false">Verfügbar</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="legend" aria-label="Legende">
+        <span class="status s-frei">verfügbar, Anfrage möglich</span>
+        <span class="status s-verkauft">verkauft (der rote Punkt wie in der Galerie)</span>
+        <span class="status s-privat">nicht verkäuflich</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="entstehung" class="band making mk-stage" aria-labelledby="t-making">
+    <div class="wrap">
+      <h2 id="t-making">Entstehung</h2>
+      <p class="mute" style="margin-top:16px">Zu vielen Bildern habe ich Fotos vom ersten Strich bis zum fertigen Bild. Zieh am Regler oder drück auf Abspielen und sieh zu, wie das Bild entsteht.</p>
+      <div class="mtabs" role="tablist" aria-label="Bild wählen"><button class="mtab" type="button" role="tab" id="tab-prinzessin" aria-controls="mkpanel" aria-selected="true" data-tab="prinzessin"><img src="bilder/bild-03.jpg" alt="" loading="lazy" width="320" height="400"><span>Prinzessin</span></button><button class="mtab" type="button" role="tab" id="tab-wein" aria-controls="mkpanel" aria-selected="false" data-tab="wein"><img src="bilder/bild-04.jpg" alt="" loading="lazy" width="320" height="400"><span>Stillleben Margit</span></button><button class="mtab" type="button" role="tab" id="tab-virtue" aria-controls="mkpanel" aria-selected="false" data-tab="virtue"><img src="bilder/bild-05.jpg" alt="" loading="lazy" width="320" height="400"><span>The Virtue of Men</span></button><button class="mtab" type="button" role="tab" id="tab-art" aria-controls="mkpanel" aria-selected="false" data-tab="art"><img src="bilder/bild-06.jpg" alt="" loading="lazy" width="320" height="400"><span>The Art of Being Looked At</span></button><button class="mtab" type="button" role="tab" id="tab-loewe" aria-controls="mkpanel" aria-selected="false" data-tab="loewe"><img src="bilder/bild-07.jpg" alt="" loading="lazy" width="320" height="400"><span>Sternzeichen Löwe</span></button><button class="mtab" type="button" role="tab" id="tab-mimi" aria-controls="mkpanel" aria-selected="false" data-tab="mimi"><img src="bilder/bild-08.jpg" alt="" loading="lazy" width="320" height="400"><span>Mimi</span></button><button class="mtab" type="button" role="tab" id="tab-loulou" aria-controls="mkpanel" aria-selected="false" data-tab="loulou"><img src="bilder/bild-09.jpg" alt="" loading="lazy" width="320" height="400"><span>Loulou</span></button></div>
+      <div class="mk" id="mkpanel" role="tabpanel">
+        <figure class="mkview">
+          <div class="frame"><div class="mkstage" id="mkstage"></div></div>
+          <div class="mkbar">
+            <button class="icon" type="button" id="mkplay" aria-label="Abspielen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="pa" d="M8 5v14M16 5v14" stroke-linecap="round"/></svg></button>
+            <input type="range" id="mkr" min="0" max="1" step="0.01" value="0" aria-label="Zeitraffer: vom ersten Foto bis zum fertigen Bild">
+            <span class="mkd" id="mkd" aria-live="polite"></span>
+          </div>
+        </figure>
+        <div class="mkinfo">
+          <p class="mute" id="mkm" style="margin:0;font-size:15px"></p>
+          <h3 id="mkt"></h3>
+          <p id="mktxt"></p>
+          <button class="btn ghost" type="button" id="mkopen">Fertiges Bild groß ansehen</button>
+        </div>
+      </div>
+      <div class="stories" style="margin-top:clamp(56px,8vw,104px)">
+        <article class="sc sc2">
+          <div class="ba" id="ba2" style="aspect-ratio:600/876;width:100%;max-width:440px;margin-top:0">
+            <img src="bilder/bild-10.jpg" width="600" height="876" alt="Blumenstrauß in einer Glasvase, mit Brille gemalt: scharf und detailreich" loading="lazy">
+            <img class="before" src="bilder/bild-11.jpg" width="600" height="876" alt="Derselbe Strauß, ohne Brille gemalt: weich und verschwommen" loading="lazy">
+            <span class="tag l">Ohne Brille</span><span class="tag r">Mit Brille</span>
+            <span class="bar"></span>
+            <span class="knob"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+            <input type="range" id="ba2-range" min="0" max="100" value="50" aria-label="Regler: Anteil des ohne Brille gemalten Bildes">
+          </div>
+          <div>
+            <p class="mute" style="margin:0;font-size:15px">Öl auf Papier, 2026</p>
+            <h3>Selbstportrait: 3,75</h3>
+            <p>Derselbe Strauß, zweimal gemalt: links ohne Brille, rechts mit Brille. Zieh den Regler und sieh, was meine Brille ausmacht.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ausstellungen" class="band" aria-labelledby="t-shows">
+    <div class="wrap">
+      <h2 id="t-shows" style="margin-bottom:clamp(28px,4vw,48px)">Ausstellungen</h2>
+      <ol class="shows">
+        <li class="show">
+          <p class="date">Dez 2026<small>seit 7. Dezember, Wien</small></p>
+          <div>
+            <h3>Atelier-Galerie Herwig-Maria Stark</h3>
+            <p class="mute">Seit 7. Dezember 2026 hängen meine Bilder in der Atelier-Galerie Herwig-Maria Stark in der Kohlgasse 51 in Wien. Bei der Vernissage waren unter anderem „The Art of Being Looked At“ und „The Virtue of Men“ zu sehen.</p>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Kohlgasse+51+Wien" rel="noopener">Kohlgasse 51, Wien, auf der Karte</a>
+          </div>
+          <div class="showpics"><button class="mcard" type="button" data-work="art" aria-label="The Art of Being Looked At groß ansehen"><img src="bilder/bild-12.jpg" width="320" height="400" alt="" loading="lazy"><span>The Art of Being Looked At</span></button><button class="mcard" type="button" data-work="virtue" aria-label="The Virtue of Men groß ansehen"><img src="bilder/bild-13.jpg" width="320" height="400" alt="" loading="lazy"><span>The Virtue of Men</span></button></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="ueber" class="band making" aria-labelledby="t-about">
+    <div class="wrap about">
+      <div class="frame reveal portrait"><img src="bilder/bild-14.jpg" width="1179" height="1474" alt="Die Künstlerin in einem hellen Zimmer, vor sich ihr großes, buntes Acrylbild „The Art of Being Looked At“." loading="lazy"></div>
+      <div>
+        <h2 id="t-about">Über mich</h2>
+        <p>Malen begleitet mich schon fast mein ganzes Leben lang. Es ist der Ort, an den ich immer wieder zurückkehre.</p>
+        <p>Von 2020 bis 2025 war ich an der HBLA Modeschule Graz. Dort habe ich gelernt, genau hinzuschauen: auf Farben, Stoffe und Formen. Seit 2026 studiere ich Kunst und Deutsch auf Lehramt und verbinde damit zwei Themen, die mir viel bedeuten: lyrische und bildnerische Kunst.</p>
+        <p>In meinen Bildern finde ich mich in verschiedensten Lebenslagen wieder. Sie sind wie Fluchtorte vor Gefühlen, Gedanken und Situationen in meinem Leben. Teilweise verarbeite ich Dinge durch das Malen, und teilweise versuche ich dadurch, das Schöne festzuhalten.</p>
+        <div class="facts2"><span>Öl, Acryl, Aquarell und Gouache</span><span>Linoldruck, Fineliner und Bleistift</span><span>Atelier in Graz</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="band" aria-labelledby="t-contact">
+    <div class="wrap">
+      <h2 id="t-contact">Kontakt</h2>
+      <div class="auftrag" aria-labelledby="t-auftrag">
+        <div class="auf-head">
+          <h3 id="t-auftrag">Auftragsarbeiten</h3>
+          <p>Ich spiele mich momentan noch viel mit verschiedenen Medien. Auftragsarbeiten sind möglich in Öl, Acryl, Linoleum, Aquarell, Gouache, Fineline und Bleistift.</p>
+          <button class="btn" type="button" id="auf-ask">Auftrag anfragen</button>
+        </div>
+        <ul class="media" aria-label="Ein Beispiel je Medium"><li><button class="mcard" type="button" data-work="prinzessin" aria-label="Prinzessin (Öl) groß ansehen"><img src="bilder/bild-15.jpg" width="320" height="400" alt="" loading="lazy"><b>Öl</b><span>Prinzessin</span></button></li><li><button class="mcard" type="button" data-work="art" aria-label="The Art of Being Looked At (Acryl) groß ansehen"><img src="bilder/bild-16.jpg" width="320" height="400" alt="" loading="lazy"><b>Acryl</b><span>The Art of Being Looked At</span></button></li><li><button class="mcard" type="button" data-work="kaefig" aria-label="Vogel im Käfig (Linoldruck) groß ansehen"><img src="bilder/bild-17.jpg" width="320" height="400" alt="" loading="lazy"><b>Linoldruck</b><span>Vogel im Käfig</span></button></li><li><button class="mcard" type="button" data-work="loewe" aria-label="Sternzeichen Löwe (Aquarell) groß ansehen"><img src="bilder/bild-18.jpg" width="320" height="400" alt="" loading="lazy"><b>Aquarell</b><span>Sternzeichen Löwe</span></button></li><li><button class="mcard" type="button" data-work="auto" aria-label="Rotes Auto (Gouache) groß ansehen"><img src="bilder/bild-19.jpg" width="320" height="400" alt="" loading="lazy"><b>Gouache</b><span>Rotes Auto</span></button></li><li><button class="mcard" type="button" data-work="punkte" aria-label="Ganz nah (Fineliner) groß ansehen"><img src="bilder/bild-20.jpg" width="320" height="400" alt="" loading="lazy"><b>Fineliner</b><span>Ganz nah</span></button></li><li><button class="mcard" type="button" data-work="junge" aria-label="Jan (Bleistift) groß ansehen"><img src="bilder/bild-21.jpg" width="320" height="400" alt="" loading="lazy"><b>Bleistift</b><span>Jan</span></button></li></ul>
+      </div>
+      <div class="contact">
+      <div>
+        <p>Fragen zu einem Bild, eine Anfrage für eine Auftragsarbeit oder eine Einladung zur nächsten Ausstellung: ich freue mich über jede Nachricht.</p>
+        <div class="ways">
+          <a href="mailto:laura.stocker1111@gmail.com">laura.stocker1111@gmail.com</a>
+          <a href="https://www.instagram.com/laura.stockr/" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@Laura.stockr</a>
+        </div>
+      </div>
+      <form id="form" action="https://formspree.io/f/xljnayra" method="POST">        
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field full"><label for="f-topic">Worum geht es?</label><input id="f-topic" name="topic" placeholder="z. B. Anfrage zu einem Werk"></div>
+        <div class="field full"><label for="f-msg">Nachricht</label><textarea id="f-msg" name="msg" required></textarea></div>
+        <div><button class="btn" type="submit">Nachricht senden</button></div>
+        <p class="sent" id="sent" role="status"></p>
+      </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sig" aria-hidden="true">Laura Stocker</span>
+    <nav aria-label="Kontakt und Instagram"><a href="#kontakt">Kontakt</a><a href="https://www.instagram.com/laura.stockr/" rel="noopener">Instagram</a></nav>
+    <span>Entwurf: Texte, Maße und Termine sind Beispiele.</span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-labelledby="lb-t">
+  <div class="lb">
+    <div class="stage" id="stage"><img id="lb-img" src="" alt=""><span class="hint" id="hint">Klicken zum Vergrößern</span></div>
+    <div class="info">
+      <h3 id="lb-t"></h3>
+      <span class="status" id="lb-s"></span>
+      <dl class="facts" id="lb-f"></dl>
+      <p id="lb-d" class="mute"></p>
+      <div id="lb-cta"></div>
+      <div class="lbbar">
+        <button class="icon" type="button" id="prev" aria-label="Vorheriges Werk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="icon" type="button" id="next" aria-label="Nächstes Werk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="icon" type="button" id="zoom" aria-label="Zoom umschalten"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg></button>
+      </div>
+    </div>
+    <button class="icon x" type="button" id="close" aria-label="Schließen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</dialog>
+
+<script>
+{
+const works=[{"id": "prinzessin", "t": "Prinzessin", "img": "bilder/prinzessin.jpg", "w": 1028, "h": 1400, "y": "2025", "tech": "Öl auf Leinwand", "s": "frei", "span": "w5", "g": "oel", "pal": ["#453729", "#2e251a", "#b89769", "#6d563e", "#dbbd8a"], "alt": "Ölgemälde in dunklen Braun- und Cremetönen: eine junge Frau mit langen, lockigen Haaren blickt nach oben, eine Hand an den roten Lippen, die Rüschenbluse fällt ihr von der Schulter.", "d": "Zu diesem Bild gibt es Fotos vom ersten Strich bis zum fertigen Bild.", "making": true}, {"id": "virtue", "t": "The Virtue of Men", "img": "bilder/the-virtue-of-men.jpg", "w": 1400, "h": 1019, "y": "2026", "tech": "Öl auf Leinwand", "s": "frei", "span": "w7", "g": "oel", "pal": ["#4c5051", "#797e7f", "#1f2021", "#2c2d2e", "#373a3a"], "alt": "Ölgemälde in Grautönen: drei Figuren in schweren Tüchern auf einem Bett, eine Frau in Weiß zwischen zwei Männern, dahinter Spiegel, Kerzen und ein Vorhang.", "d": "Zu diesem Bild gibt es Fotos vom ersten Strich bis zum fertigen Bild.", "making": true}, {"id": "art", "t": "The Art of Being Looked At", "img": "bilder/the-art-of-being-looked-at.jpg", "w": 1400, "h": 939, "y": "2026", "tech": "Acryl auf Leinwand", "s": "frei", "span": "w7", "g": "acryl", "pal": ["#89727a", "#4c3e5a", "#a39f9c", "#cf9d9a", "#d5c1b4"], "alt": "Großes Acrylbild in Pastell und kräftigem Blau: sieben weibliche Akte, verschlungen in wirbelnde Farbbahnen.", "d": "Zu diesem Bild gibt es Fotos vom ersten Strich bis zum fertigen Bild.", "making": true}, {"id": "wein", "t": "Stillleben mit Wein", "img": "bilder/stillleben-margit.jpg", "w": 1001, "h": 1400, "y": "2026", "tech": "Öl auf Leinwand", "s": "frei", "span": "w5", "g": "oel", "pal": ["#3b3733", "#bdb2a6", "#6e665d", "#aba094", "#cdc3b3"], "alt": "Ölgemälde von oben: Weinflaschen, gefüllte Gläser, ein Schälchen Oliven und Olivenzweige auf einem hellen Tisch, mit harten Schatten und Lichtsternen.", "d": "Zu diesem Bild gibt es Fotos vom ersten Strich bis zum fertigen Bild.", "making": true, "sz": "50 × 70 cm"}, {"id": "loulou", "t": "Loulou", "img": "bilder/loulou.jpg", "w": 1400, "h": 992, "y": "2026", "tech": "Öl auf Leinwand", "s": "frei", "span": "w6", "g": "oel", "pal": ["#866559", "#9d7f72", "#6c4947", "#ac9480", "#b9a692"], "alt": "Ölgemälde: eine rot getigerte, langhaarige Katze schläft eingerollt in glänzender, rosa-violetter Seide.", "d": "Zu diesem Bild gibt es Fotos vom ersten Strich bis zum fertigen Bild.", "making": true}, {"id": "loewe", "t": "Schlaf beim Löwen", "img": "bilder/sternzeichen-loewe.jpg", "w": 1400, "h": 967, "y": "2025", "tech": "Aquarell auf Papier", "s": "frei", "span": "w6", "g": "wasser", "pal": ["#b2a483", "#ccc6af", "#3c3e36", "#686d66", "#938668"], "alt": "Aquarell: eine junge Frau in Jeans schläft am Boden, den Kopf an die Pfote eines großen Löwen gelehnt.", "d": "Zu diesem Bild gibt es Fotos vom ersten Strich bis zum fertigen Bild.", "making": true, "sz": "40 × 30 cm"}, {"id": "mimi", "t": "Mimi", "img": "bilder/mimi.jpg", "w": 953, "h": 1400, "y": "2026", "tech": "Öl auf Leinwand", "s": "privat", "span": "w4 half", "g": "oel", "pal": ["#a6a18e", "#af906a", "#674837", "#d1b778", "#b9aa81"], "alt": "Porträt: eine junge Frau mit dunklem Haar und hellblauem Top lächelt zur Seite, dahinter Sonnenblumen und Wellen in Gelb, Rosa und Rot.", "d": "Zu diesem Bild gibt es Fotos vom ersten Strich bis zum fertigen Bild.", "making": true}, {"id": "garten", "t": "Der verborgene Garten", "img": "bilder/der-verborgene-garten.jpg", "w": 1004, "h": 1400, "y": "2026", "tech": "Öl auf Leinwand", "s": "frei", "span": "w4 half", "g": "oel", "pal": ["#504d38", "#363228", "#746e4b", "#a5976e", "#d1c39d"], "alt": "Ölgemälde: eine weiße Steinbrücke über einem dunklen Teich in einem dicht bewachsenen Garten, dahinter ein heller Pavillon, links ein kleiner Wasserfall und ein Reh am Ufer.", "d": "", "sz": "30 × 40 cm"}, {"id": "einhorn", "t": "Lichtung", "img": "bilder/lichtung.jpg", "w": 1000, "h": 1400, "y": "2026", "tech": "Öl auf Leinwand", "s": "frei", "span": "w4 half", "g": "oel", "pal": ["#576052", "#323632", "#798073", "#95998c", "#c8c6bd"], "alt": "Ovales Ölbild: ein weißes Einhorn steht in einem lichtdurchfluteten Wald zwischen hohen Stämmen.", "d": ""}, {"id": "seerosen", "t": "Seerosenteich", "img": "bilder/seerosenteich.jpg", "w": 1365, "h": 1400, "y": "2025", "tech": "Öl auf Leinwand", "s": "frei", "span": "w5", "g": "oel", "pal": ["#72704c", "#9f9b69", "#363426", "#494833", "#5a563e"], "alt": "Ölgemälde: ein Teich mit Seerosen und einem weißen Schwan, darüber hängende Weidenzweige, im Hintergrund eine kleine Holzbrücke.", "d": ""}, {"id": "stroemung", "t": "Strömung in Rosa", "img": "bilder/stroemung.jpg", "w": 1400, "h": 1120, "y": "2025", "tech": "Öl auf Leinwand", "s": "privat", "span": "w7", "g": "oel", "pal": ["#cfbea0", "#b3939d", "#8a4e6e", "#ba7089", "#826f82"], "alt": "Ölgemälde mit fließenden Farbbahnen in Pink, Gelb und Blau, darin ein Kolibri über einer Seerose und zwei Schmetterlinge.", "d": "", "sz": "60 × 50 cm"}, {"id": "bett", "t": "Das Bett", "img": "bilder/das-bett.jpg", "w": 995, "h": 1400, "y": "2026", "tech": "Aquarell auf Papier", "s": "frei", "span": "w4 half", "g": "wasser", "pal": ["#b3a498", "#684746", "#967b73", "#c6b5aa", "#d3c5b9"], "alt": "Aquarell: zweimal dasselbe Bett von oben, oben hell und aufgeräumt, unten in kräftigem Pink und durcheinander.", "d": ""}, {"id": "zunge", "t": "Zunge raus", "img": "bilder/zunge-raus.jpg", "w": 988, "h": 1400, "y": "2026", "tech": "Aquarell auf Papier", "s": "frei", "span": "w4 half", "g": "wasser", "pal": ["#bc928d", "#c7bcae", "#9f494e", "#d0c8b5", "#d5cebd"], "alt": "Aquarell in Rot: Porträt einer jungen Frau, die die Zunge herausstreckt und die Nase rümpft.", "d": ""}, {"id": "uhren", "t": "Zerfließende Zeit", "img": "bilder/zerfliessende-zeit.jpg", "w": 975, "h": 1400, "y": "2026", "tech": "Aquarell und Tusche", "s": "frei", "span": "w4 half", "g": "wasser", "pal": ["#505151", "#27241e", "#998260", "#bfa76f", "#cdb982"], "alt": "Muster aus zerfließenden Uhren in Gelb, Rosa und Blau auf schwarzem Grund.", "d": ""}, {"id": "auto", "t": "Rotes Auto", "img": "bilder/rotes-auto.jpg", "w": 1400, "h": 959, "y": "2026", "tech": "Gouache auf Papier", "s": "frei", "span": "w7", "g": "wasser", "pal": ["#515660", "#3c4046", "#504d4c", "#666f73", "#45494e"], "alt": "Gouache: ein rotes Auto auf einem Parkplatz bei Nacht, dahinter dunkle Büsche und ein Himmel mit wirbelndem Mond.", "d": ""}, {"id": "fische", "t": "Zwei Fische", "img": "bilder/zwei-fische.jpg", "w": 981, "h": 1400, "y": "2026", "tech": "Öl auf Papier", "s": "frei", "span": "w5", "g": "oel", "pal": ["#d9dad2", "#c0c7c4", "#5e6b72", "#dddfd6", "#e2e4db"], "alt": "Zwei Fische nebeneinander, einer mit dem Kopf nach unten, einer nach oben, in Silber und Blau auf hellem Grund.", "d": ""}, {"id": "selbst", "t": "Selbstportrait: 3,75", "img": "bilder/selbstportrait-3-75.jpg", "w": 1400, "h": 989, "y": "2026", "tech": "Öl auf Papier", "s": "privat", "span": "w7", "g": "oel", "pal": ["#e6e1da", "#837362", "#edeae3", "#f0efe9", "#f3f1ea"], "alt": "Zwei gemalte Blumensträuße in Glasvasen nebeneinander: links weich und verschwommen, rechts scharf und detailreich.", "d": "Derselbe Strauß, zweimal gemalt: links ohne Brille, rechts mit Brille. Bei „Entstehung“ kannst du beide Seiten mit einem Regler übereinanderlegen.", "sz": "zweimal 30 × 42 cm"}, {"id": "kaefig", "t": "Vogel im Käfig", "img": "bilder/vogel-im-kaefig.jpg", "w": 1073, "h": 1400, "y": "2026", "tech": "Linoldruck", "s": "frei", "span": "w5", "g": "druck", "pal": ["#dbd3b7", "#2b2921", "#dcd9ce", "#e8e6de", "#949081"], "alt": "Linoldruck in Schwarz-Weiß: ein Vogel sitzt in einem runden Vogelkäfig, in den Ecken verzierte Rahmenecken.", "d": ""}, {"id": "punkte", "t": "Ganz nah", "img": "bilder/ganz-nah.jpg", "w": 902, "h": 1400, "y": "2025", "tech": "Fineliner auf Papier", "s": "privat", "span": "w3 half", "g": "zeichnung", "pal": ["#e0d8d0", "#e6e1db", "#e4dfd9", "#aca49b", "#eae5df"], "alt": "Punktzeichnung in Schwarz: ein lachendes Kind und eine Frau, Wange an Wange.", "d": "", "sz": "21 × 30 cm"}, {"id": "dessous", "t": "Dessous", "img": "bilder/dessous.jpg", "w": 1022, "h": 1400, "y": "2026", "tech": "Bleistift auf Papier", "s": "frei", "span": "w3 half", "g": "zeichnung", "pal": ["#738090", "#5b646e", "#90a1b7", "#afc3dc", "#c3daf3"], "alt": "Bleistiftzeichnung: ein Oberkörper in einem Spitzen-BH, fein schattiert.", "d": ""}, {"id": "liebende", "t": "Liebende", "img": "bilder/liebende.jpg", "w": 1245, "h": 1400, "y": "2026", "tech": "Bleistift im Skizzenbuch", "s": "frei", "span": "w3 half", "g": "zeichnung", "pal": ["#b4a79d", "#836460", "#ddd8cb", "#d7d0c1", "#e0ddd0"], "alt": "Bleistiftzeichnung in einem Skizzenbuch auf rosa Bettwäsche: ein Liebespaar in fließenden Tüchern, daneben ein Stift.", "d": ""}, {"id": "junge", "t": "Porträt in Bleistift", "img": "bilder/jan.jpg", "w": 1014, "h": 1400, "y": "2025", "tech": "Bleistift auf Papier", "s": "privat", "span": "w3 half", "g": "zeichnung", "pal": ["#c9c5b8", "#d9d6c9", "#9c978c", "#f8f4ed", "#ece5dc"], "alt": "Bleistiftzeichnung: Porträt eines lächelnden Jungen mit lockigem Haar und Hemdkragen.", "d": "", "sz": "24 × 32 cm"}, {"id": "kerzen", "t": "Bei Kerzenlicht", "img": "bilder/the-virtue-of-men-74.jpg", "w": 900, "h": 655, "y": "2026", "tech": "Öl auf Leinwand", "sz": "80 × 60 cm", "s": "frei", "span": "w7", "g": "oel", "alt": "Ölbild in warmen Brauntönen: Figuren in einem Raum mit Vorhängen und Kerzenlicht.", "d": "", "making": false, "pal": ["#7c4722", "#995d2c", "#583018", "#b4743d", "#d29152"]}];
+const S={frei:'verfügbar',verkauft:'verkauft',privat:'nicht verkäuflich',arbeit:'in Arbeit'};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pal=w=>(w.pal||[]).map(c=>`<i class="dab" style="--c:${c}"></i>`).join('');
+const grid=document.getElementById('grid');
+const GRID=[{"id": "garten", "c": "1 / span 7", "r": 1, "mt": "0px"}, {"id": "stroemung", "c": "9 / span 4", "r": 1, "mt": "clamp(70px,11vw,150px)"}, {"id": "kerzen", "c": "1 / span 7", "r": 2, "mt": "clamp(40px,8vw,90px)"}, {"id": "punkte", "c": "9 / span 4", "r": 2, "mt": "clamp(40px,6vw,80px)"}, {"id": "selbst", "c": "1 / span 6", "r": 3, "mt": "clamp(40px,7vw,90px)"}, {"id": "wein", "c": "8 / span 5", "r": 3, "mt": "clamp(90px,14vw,190px)"}, {"id": "loewe", "c": "1 / span 6", "r": 4, "mt": "clamp(60px,10vw,120px)"}, {"id": "junge", "c": "9 / span 4", "r": 4, "mt": "clamp(50px,8vw,110px)"}];
+if(grid)grid.innerHTML=GRID.map(p=>{const w=works.find(x=>x.id===p.id);
+ return `<figure class="work gcard" data-s="${w.s}" data-g="${w.g} ${w.s}" style="grid-column:${p.c};grid-row:${p.r};margin-top:${p.mt}">`
+ +`<button class="open" type="button" data-work="${w.id}" aria-label="${esc(w.t)} groß ansehen"><div class="frame reveal"><img src="${w.img}" width="${w.w}" height="${w.h}" alt="${esc(w.alt)}" loading="lazy"></div></button>`
+ +`<figcaption class="label"><b>${esc(w.t)}</b><br>${esc(w.tech)}, ${esc(w.sz)}, ${w.y}<br><span class="status s-${w.s}">${S[w.s]}</span><span class="pal" role="img" aria-label="Farben dieses Bildes">${pal(w)}</span></figcaption></figure>`;}).join('');
+
+/* Create the dry-brush edge used by image reveals. */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let br='';for(let y=0;y<100;y+=2.2){const l=8+rnd()*26,h=1.6+rnd()*2.6;br+=`<rect x="${(150+l*.2).toFixed(1)}" y="${y.toFixed(1)}" width="${l.toFixed(1)}" height="${h.toFixed(1)}" rx="1" opacity="${(.5+rnd()*.5).toFixed(2)}"/>`}
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" preserveAspectRatio="none"><path d="M0 0H152Q147 25 154 50T150 100H0Z"/>${br}</svg>`;
+document.documentElement.style.setProperty('--brush',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+
+/* Draw each divider as a bundle of fine bristle strokes. */
+document.querySelectorAll('[data-stroke]').forEach((s,k)=>{
+ seed=31+k*13;let lines='';
+ for(let i=0;i<26;i++){const o=(rnd()-.5)*30,a=(rnd()-.5)*10,w=1.2+rnd()*6,gap=rnd()<.5?`stroke-dasharray="${(60+rnd()*300).toFixed(0)} ${(4+rnd()*30).toFixed(0)}"`:'';
+  lines+=`<path d="M${30+rnd()*40} ${40+o} C 260 ${18+o+a}, 470 ${60+o-a}, 640 ${38+o} S 1000 ${24+o+a}, ${1140+rnd()*40} ${42+o*.6}" stroke-width="${w.toFixed(1)}" opacity="${(.3+rnd()*.65).toFixed(2)}" ${gap}/>`}
+ const id='m'+k;
+ s.innerHTML=`<defs><mask id="${id}" maskUnits="userSpaceOnUse"><path class="draw" pathLength="1" d="M20 40 C 260 22, 470 58, 640 38 S 1000 26, 1185 40" stroke="#fff" stroke-width="70" fill="none" stroke-linecap="round"/></mask></defs><g mask="url(#${id})" fill="none" stroke="currentColor" stroke-linecap="round">${lines}</g>`;
+});
+
+/* Reveal each image and divider the first time it enters view. */
+if(document.documentElement.classList.contains('pre')){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+ document.querySelectorAll('.reveal,[data-stroke]').forEach(el=>io.observe(el));
+}
+
+/* Update the before-and-after comparison as the slider moves. */
+{const b=document.getElementById('ba2'),r=document.getElementById('ba2-range');r?.addEventListener('input',()=>b.style.setProperty('--p',r.value+'%'))}
+
+/* Filter artworks by availability. */
+const chips=document.querySelectorAll('.chip');
+chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.filter;
+ grid.querySelectorAll('.work').forEach(w=>{w.hidden=f!=='alle'&&!w.dataset.g.split(' ').includes(f);if(!w.hidden)w.querySelector('.reveal')?.classList.add('in')})}));
+
+/* Handle artwork details, navigation and zoom. */
+const lb=document.getElementById('lb'),stage=document.getElementById('stage'),li=document.getElementById('lb-img'),hint=document.getElementById('hint');
+const real=works.filter(w=>!w.slot);let cur=0;
+const setZoom=on=>{stage.classList.toggle('zoom',on);hint.textContent=on?'Bewegen zum Erkunden, Klick zum Verkleinern':'Klicken zum Vergrößern'};
+const show=i=>{cur=(i+real.length)%real.length;const w=real[cur];setZoom(false);
+ li.src=w.img;li.alt=w.alt;li.width=w.w;li.height=w.h;
+ document.getElementById('lb-t').textContent=w.t;
+ const st=document.getElementById('lb-s');st.className='status s-'+w.s;st.textContent=S[w.s];
+ document.getElementById('lb-f').innerHTML=`<dt>Jahr</dt><dd>${w.y}</dd><dt>Technik</dt><dd>${esc(w.tech)}</dd>${w.sz?`<dt>Maße</dt><dd>${esc(w.sz)}</dd>`:''}<dt>Farben</dt><dd><span class="pal">${pal(w)}</span></dd>`;
+ document.getElementById('lb-d').textContent=w.d;document.getElementById('lb-d').hidden=!w.d;
+ const cta=document.getElementById('lb-cta');
+ cta.innerHTML=(w.s==='frei'?`<button class="btn" type="button" data-ask>Anfrage zu diesem Werk</button> `:'')
+  +(w.making?`<button class="btn ghost" type="button" data-mk="${w.id}">So ist es entstanden</button>`:'')
+  +(w.s!=='frei'&&!w.making?`<p class="note" style="margin:0">Dieses Bild ist nicht zu haben. Für ähnliche Arbeiten oder Aufträge gern über Kontakt melden.</p>`:'');
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-work]');if(!b)return;show(real.findIndex(w=>w.id===b.dataset.work));lb.showModal()});
+document.getElementById('close').onclick=()=>lb.close();
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('zoom').onclick=()=>setZoom(!stage.classList.contains('zoom'));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close();
+ if(e.target.closest('[data-ask]')){const f=document.getElementById('f-topic');if(!f){location.href='index.html#kontakt';return}f.value='Anfrage: '+real[cur].t;lb.close();document.getElementById('kontakt').scrollIntoView();document.getElementById('f-name').focus({preventScroll:true})}
+ if(e.target.closest('[data-go]'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+const pan=e=>{const r=stage.getBoundingClientRect();li.style.transformOrigin=`${((e.clientX-r.left)/r.width*100).toFixed(1)}% ${((e.clientY-r.top)/r.height*100).toFixed(1)}%`};
+stage.addEventListener('click',e=>{pan(e);setZoom(!stage.classList.contains('zoom'))});
+stage.addEventListener('pointermove',e=>{if(stage.classList.contains('zoom'))pan(e)});
+
+/* Highlight the process photo nearest the center of the screen. */
+const pins=document.querySelectorAll('.pin img'),steps=document.querySelectorAll('.step');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const i=e.target.dataset.i;
+ steps.forEach(s=>s.classList.toggle('on',s===e.target));pins.forEach(p=>p.classList.toggle('on',p.dataset.i===i))}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>so.observe(s));
+
+/* Update the artwork comparison slider. */
+const ba=document.getElementById('ba'),rg=document.getElementById('ba-range');
+rg?.addEventListener('input',()=>ba.style.setProperty('--p',rg.value+'%'));
+
+
+/* Build the artwork process timeline. */
+{const MK={"prinzessin": {"t": "Prinzessin", "tech": "Öl auf Leinwand", "y": "2025", "w": 661, "h": 900, "al": true, "st": [["bilder/prinzessin-44.jpg", "10. Nov 2025"], ["bilder/prinzessin-45.jpg", "13. Nov 2025"], ["bilder/prinzessin-46.jpg", "13. Nov 2025"], ["bilder/prinzessin-47.jpg", "13. Nov 2025"], ["bilder/prinzessin-48.jpg", "13. Nov 2025"], ["bilder/prinzessin-49.jpg", "13. Nov 2025"], ["bilder/prinzessin-50.jpg", "15. Nov 2025"], ["bilder/prinzessin-51.jpg", "15. Nov 2025"], ["bilder/prinzessin-52.jpg", "15. Nov 2025"], ["bilder/prinzessin-53.jpg", "18. Nov 2025"], ["bilder/prinzessin-54.jpg", "20. Nov 2025"], ["bilder/prinzessin-55.jpg", "20. Nov 2025"], ["bilder/prinzessin-56.jpg", "20. Nov 2025"]]}, "wein": {"t": "Stillleben Margit", "tech": "Öl auf Leinwand", "y": "2026", "w": 644, "h": 900, "al": true, "st": [["bilder/stillleben-margit-57.jpg", "11. Okt 2026"], ["bilder/stillleben-margit-58.jpg", "12. Okt 2026"], ["bilder/stillleben-margit-59.jpg", "16. Okt 2026"], ["bilder/stillleben-margit-60.jpg", "18. Okt 2026"], ["bilder/stillleben-margit-61.jpg", "18. Okt 2026"], ["bilder/stillleben-margit-62.jpg", "18. Okt 2026"], ["bilder/stillleben-margit-63.jpg", "19. Okt 2026"], ["bilder/stillleben-margit-64.jpg", "19. Okt 2026"], ["bilder/stillleben-margit-65.jpg", "20. Okt 2026"], ["bilder/stillleben-margit-66.jpg", "24. Okt 2026"], ["bilder/stillleben-margit-67.jpg", "24. Okt 2026"], ["bilder/stillleben-margit-68.jpg", "1. Nov 2026"], ["bilder/stillleben-margit-69.jpg", "5. Nov 2026"], ["bilder/stillleben-margit-70.jpg", "6. Nov 2026"], ["bilder/stillleben-margit-71.jpg", "8. Nov 2026"], ["bilder/stillleben-margit-72.jpg", "15. Nov 2026"]]}, "virtue": {"t": "The Virtue of Men", "tech": "Öl auf Leinwand", "y": "2026", "w": 900, "h": 655, "al": true, "st": [["bilder/the-virtue-of-men-73.jpg", "10. Nov 2026"], ["bilder/the-virtue-of-men-74.jpg", "11. Nov 2026"], ["bilder/the-virtue-of-men-75.jpg", "22. Nov 2026"], ["bilder/the-virtue-of-men-76.jpg", "22. Nov 2026"], ["bilder/the-virtue-of-men-77.jpg", "24. Nov 2026"], ["bilder/the-virtue-of-men-78.jpg", "24. Nov 2026"], ["bilder/the-virtue-of-men-79.jpg", "27. Nov 2026"], ["bilder/the-virtue-of-men-80.jpg", "29. Nov 2026"], ["bilder/the-virtue-of-men-81.jpg", "29. Nov 2026"], ["bilder/the-virtue-of-men-82.jpg", "2. Dez 2026"]]}, "art": {"t": "The Art of Being Looked At", "tech": "Acryl auf Leinwand", "y": "2026", "w": 900, "h": 604, "al": true, "st": [["bilder/the-art-of-being-looked-at-83.jpg", "1. Sep 2026"], ["bilder/the-art-of-being-looked-at-84.jpg", "1. Sep 2026"], ["bilder/the-art-of-being-looked-at-85.jpg", "4. Sep 2026"], ["bilder/the-art-of-being-looked-at-86.jpg", "11. Nov 2026"], ["bilder/the-art-of-being-looked-at-87.jpg", "14. Nov 2026"], ["bilder/the-art-of-being-looked-at-88.jpg", "14. Nov 2026"], ["bilder/the-art-of-being-looked-at-89.jpg", "15. Nov 2026"], ["bilder/the-art-of-being-looked-at-90.jpg", "17. Nov 2026"], ["bilder/the-art-of-being-looked-at-91.jpg", "21. Nov 2026"], ["bilder/the-art-of-being-looked-at-92.jpg", "21. Nov 2026"], ["bilder/the-art-of-being-looked-at-93.jpg", "2. Dez 2026"], ["bilder/the-art-of-being-looked-at-94.jpg", "2. Dez 2026"], ["bilder/the-art-of-being-looked-at-95.jpg", "2. Dez 2026"], ["bilder/the-art-of-being-looked-at-96.jpg", "5. Dez 2026"]]}, "loewe": {"t": "Sternzeichen Löwe", "tech": "Aquarell auf Papier", "y": "2026", "w": 900, "h": 622, "al": true, "st": [["bilder/sternzeichen-loewe-97.jpg", "2. Mai 2026"], ["bilder/sternzeichen-loewe-98.jpg", "2. Mai 2026"], ["bilder/sternzeichen-loewe-99.jpg", "3. Mai 2026"], ["bilder/sternzeichen-loewe-100.jpg", "4. Mai 2026"], ["bilder/sternzeichen-loewe-101.jpg", "4. Mai 2026"]]}, "mimi": {"t": "Mimi", "tech": "Öl auf Leinwand", "y": "2026", "w": 613, "h": 900, "al": true, "st": [["bilder/mimi-102.jpg", "13. Mai 2026"], ["bilder/mimi-103.jpg", "15. Mai 2026"], ["bilder/mimi-104.jpg", "15. Mai 2026"], ["bilder/mimi-105.jpg", "19. Mai 2026"]]}, "loulou": {"t": "Loulou", "tech": "Öl auf Leinwand", "y": "2026", "w": 900, "h": 638, "al": false, "st": [["bilder/loulou-106.jpg", "19. Feb 2026"], ["bilder/loulou-107.jpg", "20. Feb 2026"], ["bilder/loulou-108.jpg", "20. Feb 2026"], ["bilder/loulou-109.jpg", "15. Apr 2026"]]}};
+const stage=document.getElementById('mkstage'),r=document.getElementById('mkr'),dl=document.getElementById('mkd'),play=document.getElementById('mkplay'),tabs=[...document.querySelectorAll('.mtab')];
+let cur=null,imgs=[],tm=0,loaded=false;
+const paint=v=>{const n=imgs.length-1,i=Math.min(n,Math.floor(v)),f=v-i;imgs.forEach((im,k)=>{im.style.opacity=k<i?0:k===i?1:k===i+1?f:0;im.style.zIndex=k});
+ const m=MK[cur],j=Math.min(n,Math.round(v));dl.textContent=`Foto ${j+1} von ${n+1} · ${m.st[j][1]}`};
+const stop=()=>{cancelAnimationFrame(tm);tm=0;play.classList.remove('on');play.setAttribute('aria-label','Abspielen')};
+const select=(id,focus)=>{stop();cur=id;const m=MK[id];tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
+ stage.style.aspectRatio=m.w+'/'+m.h;stage.style.width=`min(100%, calc(72vh * ${m.w/m.h}))`;
+ stage.innerHTML=m.st.map((x,k)=>`<img src="${loaded||k===0||k===m.st.length-1?x[0]:''}" data-src="${x[0]}" alt="" decoding="async">`).join('');
+ imgs=[...stage.querySelectorAll('img')];if(loaded)imgs.forEach(im=>{if(!im.getAttribute('src'))im.src=im.dataset.src});
+ r.max=m.st.length-1;r.value=0;paint(0);
+ document.getElementById('mkt').textContent=m.t;document.getElementById('mkm').textContent=`${m.tech}, ${m.y}`;
+ document.getElementById('mktxt').textContent=`${m.st.length} Fotos, aufgenommen vom ${m.st[0][1]} bis zum ${m.st[m.st.length-1][1]}.`+(m.al?'':' Die Fotos sind aus verschiedenen Blickwinkeln entstanden.');
+ stage.setAttribute('aria-label',`${m.t}: Zwischenstand`);if(focus)document.getElementById('tab-'+id).focus()};
+const load=()=>{if(loaded)return;loaded=true;imgs.forEach(im=>{if(!im.getAttribute('src'))im.src=im.dataset.src})};
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){load();o.disconnect()}},{rootMargin:'600px'}).observe(stage);
+r.addEventListener('input',()=>{stop();load();paint(+r.value)});
+play.addEventListener('click',()=>{if(tm){stop();return}load();if(+r.value>=+r.max)r.value=0;play.classList.add('on');play.setAttribute('aria-label','Anhalten');
+ let last=performance.now();const sp=matchMedia('(prefers-reduced-motion: reduce)').matches?99:1.1;const step=t=>{const v=Math.min(+r.max,+r.value+(t-last)/1000*sp);last=t;r.value=v;paint(v);if(v<+r.max)tm=requestAnimationFrame(step);else stop()};tm=requestAnimationFrame(step)});
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t.dataset.tab));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d)select(tabs[(i+d+tabs.length)%tabs.length].dataset.tab,true)})});
+document.getElementById('mkopen').addEventListener('click',()=>document.querySelector(`.work [data-work="${real[cur]?.id}"]`)?.click());
+window.showMaking=id=>{select(id);document.getElementById('entstehung').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+select(tabs[0].dataset.tab)}
+/* Open the process story from the artwork viewer. */
+document.getElementById('lb').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(b){document.getElementById('lb').close();window.showMaking(b.dataset.mk)}});
+/* Start an inquiry for a commission. */
+document.getElementById('auf-ask').addEventListener('click',()=>{const f=document.getElementById('f-topic');f.value='Auftragsarbeit';document.getElementById('f-name').focus()});
+
+
+}
+</script>
+<script>/* Build a textured brush stroke from many bristles along a curve. */
+const mix=(h,t)=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(x=>Math.round(t>0?x+(255-x)*t:x*(1+t)));return'#'+c.map(x=>x.toString(16).padStart(2,'0')).join('')};
+window.paintStrokes=function(svg,strokes,seed0){
+ let seed=seed0||11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+ const NS='http://www.w3.org/2000/svg';let out=`<defs><filter id="rough${seed0}" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" seed="${seed0}"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter></defs>`;
+ for(const s of strokes){
+  const [x0,y0,a,b,c,d,x1,y1]=s.p;const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+  const n=Math.max(14,Math.round(s.w/5));let g='';
+  for(let i=0;i<n;i++){
+   const o=(i/(n-1)-.5)*s.w*(0.92+r()*.08),j=(r()-.5)*s.w*.04,ox=nx*(o+j),oy=ny*(o+j);
+   const sw=(s.w/n)*(1.4+r()*1.6),st=r()*(i===0||i===n-1?30:12)+(Math.abs(o)/s.w)*14,en=r()*(Math.abs(o)/s.w>.4?28:10);
+   const op=(s.dry?.35:.6)+r()*.4,lt=(r()-.5)*s.v;
+   const dash=r()<(s.dry?.6:.25)?`${(100-st-en)*(.3+r()*.5)} ${2+r()*8} ${100} 0`:`${100-st-en} 300`;
+   g+=`<path d="M${x0+ox} ${y0+oy}C${a+ox} ${b+oy} ${c+ox} ${d+oy} ${x1+ox} ${y1+oy}" pathLength="100" stroke-dasharray="${dash}" stroke-dashoffset="${-st}" stroke-width="${sw.toFixed(1)}" stroke="${mix(s.c,lt)}" opacity="${op.toFixed(2)}"/>`;
+  }
+  out+=`<g fill="none" stroke-linecap="round" filter="url(#rough${seed0})" opacity="${s.o??1}">${g}</g>`;
+ }
+ svg.innerHTML=out;
+};
+</script>
+<script>
+{
+/* Canvas brushes for the interactive hero. */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero=document.querySelector('.hero'),wallCv=document.getElementById('wall'),art=document.getElementById('art'),paintCv=document.getElementById('paint'),fin=document.getElementById('final'),easel=document.getElementById('easel');
+const pctEl=document.getElementById('pct'),say=document.getElementById('say'),finishBtn=document.getElementById('finish');
+const dpr=Math.min(window.devicePixelRatio||1,2);
+let seed=99;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+/* Give each bristle its own width, offset, tone and dry spots. */
+const mkProfile=()=>{const n=46,a=[],q1=rnd()*6,q2=rnd()*6;for(let i=0;i<n;i++){const u=i/(n-1),e=Math.abs(u-.5)*2;
+ a.push({i,cap:e>.6?'round':'butt',o:u-.5+(rnd()-.5)*.02,w:(1/n)*(1.5+rnd()*2)*(1-.55*e*e),t:.15*Math.sin(u*9+q1)+.09*Math.sin(u*23+q2)+(rnd()-.5)*.1+(rnd()<.07?.42:0),
+  s:e>.7?rnd()*(e-.7)*3:0,dry:e>.62?.2+rnd()*.45:rnd()<.2?rnd()*.22:0,f:.35+rnd()*.9,wf:1+rnd()*2.5,ph:rnd()*6.28,amp:.004+rnd()*.012})}return a};
+const profiles=Array.from({length:6},mkProfile);
+const hash=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
+const shadeCache={};
+const shade=(hex,t)=>{const k=hex+t.toFixed(2);if(shadeCache[k])return shadeCache[k];const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(x=>Math.round(t>0?x+(255-x)*t:x*(1+t)));return shadeCache[k]=`rgb(${c[0]},${c[1]},${c[2]})`};
+
+const mkLayer=(cv,style)=>{const ctx=cv.getContext('2d');const L={cv,ctx,log:[],w:0,h:0,
+ resize(w,h){L.w=w;L.h=h;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='butt';ctx.lineJoin='round'},
+ seg(s){const W=L.w,H=L.h,sz=s.z*W,dryK=Math.min(1,.3+s.d1*.13);for(const b of profiles[s.p]){if(s.d1<b.s)continue;if(b.dry&&hash(b.i,Math.floor(s.d1*b.f+b.ph))<b.dry*dryK)continue;const st=style(s.k,b.t);if(!st)return;
+   const o0=(b.o+Math.sin(s.d0*b.wf+b.ph)*b.amp)*sz,o1=(b.o+Math.sin(s.d1*b.wf+b.ph)*b.amp)*sz,om=(o0+o1)/2;ctx.lineCap=b.cap;ctx.lineWidth=Math.max(1,b.w*sz);ctx.strokeStyle=st;ctx.beginPath();
+   ctx.moveTo(s.a[0]*W+s.m[0]*o0-s.m[1]*.8,s.a[1]*H+s.m[1]*o0+s.m[0]*.8);ctx.quadraticCurveTo(s.c[0]*W+(s.m[0]+s.n[0])/2*om,s.c[1]*H+(s.m[1]+s.n[1])/2*om,s.b[0]*W+s.n[0]*o1,s.b[1]*H+s.n[1]*o1);ctx.stroke()}},
+ clear(){ctx.clearRect(0,0,L.w,L.h)},
+ redraw(){L.clear();for(const s of L.log)L.seg(s)}};return L};
+/* Smooth pointer movement into a textured brush stroke. */
+const pen=(L,size,col)=>{let p1=null,m=null,nPrev=null,D=0;const prof=Math.floor(rnd()*profiles.length),z=size/L.w;
+ return{to(x,y){if(!p1){p1=[x,y];return null}const W=L.w,H=L.h,mid=[(p1[0]+x)/2,(p1[1]+y)/2],a=m||p1,dx=(mid[0]-a[0])*W,dy=(mid[1]-a[1])*H,d=Math.hypot(dx,dy);if(d<1.5)return null;
+  const n=[-dy/d,dx/d],d0=D;D+=d/(z*W);const s={a,c:p1,b:mid,m:nPrev||n,n,z,p:prof,k:col,d0,d1:D};
+  if(L.log.length<2500)L.log.push(s);L.seg(s);m=mid;p1=[x,y];nPrev=n;return mid}}};
+
+/* Use solid color on the wall and the finished artwork as paint on the canvas. */
+const wall=mkLayer(wallCv,(col,t)=>shade(col,t));
+let pattern=null;
+const artL=mkLayer(paintCv,()=>pattern);
+const buildPattern=()=>{if(!fin.complete||!fin.naturalWidth||!artL.w)return;const off=document.createElement('canvas');off.width=paintCv.width;off.height=paintCv.height;off.getContext('2d').drawImage(fin,0,0,off.width,off.height);
+ pattern=artL.ctx.createPattern(off,'no-repeat');if(pattern.setTransform)pattern.setTransform(new DOMMatrix([1/dpr,0,0,1/dpr,0,0]))};
+
+/* Track how much of the sketch has been painted. */
+const GX=24,GY=32;let cells=new Uint8Array(GX*GY),filled=0,done=false;
+const mark=(xn,yn,r)=>{const x0=Math.max(0,Math.floor((xn-r)*GX)),x1=Math.min(GX-1,Math.floor((xn+r)*GX)),y0=Math.max(0,Math.floor((yn-r*.75)*GY)),y1=Math.min(GY-1,Math.floor((yn+r*.75)*GY));
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const dx=(x+.5)/GX-xn,dy=((y+.5)/GY-yn)/.75,i=y*GX+x;if(!cells[i]&&dx*dx+dy*dy<=r*r){cells[i]=1;filled++}}
+ if(!done){const p=Math.min(99,Math.round(filled/(GX*GY)*100/.8));pctEl.textContent=p;if(filled/(GX*GY)>=.8)complete()}};
+const complete=()=>{if(done)return;done=true;easel.classList.add('done');pctEl.textContent='100';finishBtn.textContent='Nochmal malen';say.textContent='Das Bild ist fertig gemalt und signiert.'};
+const artSize=()=>artL.w*.34;
+const artTo=(P,x,y)=>{const mid=P.to(x,y);if(mid)mark(mid[0],mid[1],.165)};
+
+/* Queue the brush strokes that animate when the page loads. */
+const bez=(p,t)=>{const u=1-t;return[u*u*u*p[0]+3*u*u*t*p[2]+3*u*t*t*p[4]+t*t*t*p[6],u*u*u*p[1]+3*u*u*t*p[3]+3*u*t*t*p[5]+t*t*t*p[7]]};
+const queue=[];let running=false;
+const run=()=>{if(running)return;running=true;const step=()=>{const job=queue[0];if(!job){running=false;return}
+  if(!job.P){job.P=pen(job.L,job.size(),job.col);job.i=0}
+  const per=RM?job.n+1:job.speed;for(let k=0;k<per&&job.i<=job.n;k++,job.i++){const[x,y]=bez(job.c,job.i/job.n);if(job.L===artL)artTo(job.P,x,y);else job.P.to(x,y)}
+  if(job.i>job.n){queue.shift();job.then&&job.then()}
+  if(RM&&queue.length){step();return}requestAnimationFrame(step)};step()};
+const wallIntro=()=>{const nar=wall.w<700;queue.push({L:wall,c:nar?[-.12,.4,.25,.2,.6,.36,1.12,.1]:[-.1,.5,.2,.25,.55,.5,1.1,.13],n:70,speed:2.4,col:'#4a7ae0',size:()=>.5*Math.max(110,Math.min(wall.h*.23,wall.w*.34))},
+  {L:wall,c:nar?[.5,.985,.68,.962,.84,.995,1.06,.968]:[.66,.93,.75,.87,.86,.95,.99,.86],n:36,speed:2,col:'#e0b04a',size:()=>nar?30:Math.max(34,wall.h*.07)})};
+const artIntro=()=>{queue.push({L:artL,c:[-.1,.2,.38,.1,.5,.52,1.1,.44],n:64,speed:1.5,col:0,size:artSize})};
+const fillAll=()=>{for(let r=0;r<5;r++){const y=.07+r*.215,d=r%2;queue.push({L:artL,c:d?[1.12,y,.7,y+.07,.3,y-.05,-.12,y+.04]:[-.12,y,.3,y-.06,.7,y+.08,1.12,y+.03],n:40,speed:2.6,col:0,size:()=>artL.w*.36})}queue.push({L:artL,c:[0,0,0,0,0,0,0,0],n:0,speed:1,col:0,size:artSize,then:complete});run()};
+
+/* Resize both canvases and redraw their existing strokes. */
+let introDone=false;
+const fit=()=>{const hr=hero.getBoundingClientRect();if(Math.abs(hr.width-wall.w)>1||Math.abs(hr.height-wall.h)>1){wall.resize(hr.width,hr.height);wall.redraw()}
+ const ar=art.getBoundingClientRect();if(Math.abs(ar.width-artL.w)>1){artL.resize(ar.width,ar.height);buildPattern();artL.redraw()}
+ if(!introDone&&wall.w&&artL.w){introDone=true;wallIntro();const go=()=>{buildPattern();artIntro();run()};if(fin.complete&&fin.naturalWidth)go();else{fin.addEventListener('load',go,{once:true});run()}}};
+const heroRO=new ResizeObserver(fit);heroRO.observe(hero);heroRO.observe(art);
+
+/* Let visitors paint over the sketch with a mouse or finger. */
+let aPen=null;
+art.addEventListener('pointermove',e=>{if(done||!pattern)return;if(e.pointerType==='mouse'||e.pressure>0||e.buttons){if(!aPen)aPen=pen(artL,artSize(),0);const r=art.getBoundingClientRect();artTo(aPen,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)}});
+for(const ev of['pointerleave','pointerup','pointercancel','pointerenter'])art.addEventListener(ev,()=>{aPen=null});
+finishBtn.addEventListener('click',()=>{if(done){done=false;easel.classList.remove('done');cells=new Uint8Array(GX*GY);filled=0;artL.log=[];artL.clear();pctEl.textContent='0';finishBtn.textContent='Für mich fertig malen';say.textContent='';artIntro();run()}else if(RM||!pattern)complete();else fillAll()});
+
+/* Show the brush size while hovering over the canvas. */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const cur=document.createElement('div');cur.className='cur';cur.setAttribute('aria-hidden','true');document.body.append(cur);
+ art.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;cur.classList.toggle('on',!done);cur.style.setProperty('--s',artSize()+'px');cur.style.translate=`${e.clientX}px ${e.clientY}px`});
+ art.addEventListener('pointerleave',()=>cur.classList.remove('on'));addEventListener('scroll',()=>cur.classList.remove('on'),{passive:true})}
+
+/* Add artwork-colored accents behind selected gallery cards. */
+const WP={"prinzessin": ["#c93f6e"], "loulou": ["#9a7bb4"], "seerosen": ["#8fa88b"], "bett": ["#e0b04a"]};
+document.querySelectorAll('[data-wp]').forEach((el,i)=>{const c=WP[el.dataset.wp];if(c&&window.paintStrokes)paintStrokes(el,[{p:[-30,400,110,300,250,430,430,170],w:120,c:c[0],v:.25,dry:1,o:.3}],51+i*7)});
+
+/* Draw a long decorative stroke as visitors scroll. */
+const main=document.querySelector('main'),NS='http://www.w3.org/2000/svg';
+const thread=document.createElementNS(NS,'svg');thread.setAttribute('class','thread');thread.setAttribute('aria-hidden','true');main.prepend(thread);
+let tPaths=[],tYs=[],tTop=0,tCur=RM?1:0,tGoal=RM?1:0,tAnim=0;
+const buildThread=()=>{const W=main.clientWidth,H=main.offsetHeight,secs=[...main.querySelectorAll(':scope>section')].slice(1);if(!secs.length||!W)return;
+ const edge=Math.max((W-1240)/2,0)+Math.max(W*.05,16),sw=Math.max(18,Math.min(78,edge*.62)),amp=Math.max(3,Math.min(52,edge*.3)),xl=edge*.5,xr=W-edge*.5,g=Math.max(50,Math.min(110,W*.075));
+ let sd=11;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+ /* Place the stroke near alternating section edges. */
+ const t0=secs[0].offsetTop,P=[[W*.86,t0-36],[W*.8,t0+g*.45]];
+ secs.forEach((sec,i)=>{const side=i%2?xl:xr,dir=i%2?1:-1,top=sec.offsetTop+g*1.25,bot=sec.offsetTop+sec.offsetHeight-g,n=Math.max(1,Math.round((bot-top)/260));
+  for(let k=0;k<=n;k++)P.push([side+dir*amp*((k%2?1:-.7)*(.45+r()*.75)),top+(bot-top)*k/n+(k&&k<n?(r()-.5)*60:0)]);
+  if(i<secs.length-1){const b=sec.offsetTop+sec.offsetHeight,nx=(i+1)%2?xl:xr;P.push([side+(nx-side)*.26,b-g*.22-r()*g*.2],[side+(nx-side)*.74,b+g*.18+r()*g*.2])}});
+ /* Smooth the line through its waypoints. */
+ let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],e=P[Math.min(P.length-1,i+2)],k=.19;
+  d+=`C${(b[0]+(c[0]-a[0])*k).toFixed(1)} ${(b[1]+(c[1]-a[1])*k).toFixed(1)} ${(c[0]-(e[0]-b[0])*k).toFixed(1)} ${(c[1]-(e[1]-b[1])*k).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`}
+ thread.setAttribute('viewBox',`0 0 ${W} ${H}`);thread.innerHTML=`<path d="${d}"/>`;
+ const base=thread.firstChild,len=base.getTotalLength(),N=Math.max(40,Math.round(len/11)),C=[];for(let i=0;i<=N;i++){const q=base.getPointAtLength(len*i/N);C.push([q.x,q.y])}
+ /* Vary the bristles so the stroke feels hand-painted. */
+ const B=[];for(let j=0;j<9;j++)B.push({o:j/8-.5+(r()-.5)*.05,w:.1+r()*.16,a:.2+r()*.18,f:.004+r()*.006,ph:r()*6.28,am:1+r()*2.5,pts:[]});
+ const q1=r()*6,q2=r()*6;tYs=[];let ym=-1e9;
+ for(let i=0;i<=N;i++){const a=C[Math.max(0,i-1)],c=C[Math.min(N,i+1)],dx=c[0]-a[0],dy=c[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,s=len*i/N;
+  const press=Math.min(1,i/8)*(.62+.26*Math.sin(s*.0042+q1)+.12*Math.sin(s*.0117+q2));
+  for(const b of B){const o=b.o*sw*press+Math.sin(s*b.f+b.ph)*b.am;b.pts.push((C[i][0]+nx*o).toFixed(1)+' '+(C[i][1]+ny*o).toFixed(1))}
+  ym=Math.max(ym,C[i][1]);tYs.push(ym)}
+ thread.innerHTML=`<defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="${t0}" x2="0" y2="${H}"><stop offset="0" stop-color="#c93f6e"/><stop offset=".25" stop-color="#e0b04a"/><stop offset=".5" stop-color="#9a7bb4"/><stop offset=".75" stop-color="#8fa88b"/><stop offset="1" stop-color="#c93f6e"/></linearGradient></defs><g fill="none" stroke="url(#tg)" stroke-linecap="round" stroke-linejoin="round">`+B.map(b=>`<path d="M${b.pts.join('L')}" stroke-width="${(sw*b.w).toFixed(1)}" opacity="${b.a.toFixed(2)}"/>`).join('')+'</g>';
+ tPaths=[...thread.querySelectorAll('path')];tPaths.forEach(p=>{p.setAttribute('pathLength','1');p.style.strokeDasharray='1 1'});
+ tTop=main.getBoundingClientRect().top+window.scrollY;aimThread();applyThread()};
+const applyThread=()=>{const off=(1-tCur).toFixed(5);for(const p of tPaths)p.style.strokeDashoffset=off};
+/* Extend the stroke to match the visitor's scroll position. */
+const aimThread=()=>{if(RM||!tYs.length){tGoal=1;return}const y=window.scrollY+window.innerHeight*.8-tTop,n=tYs.length-1;let lo=0,hi=n;if(y<=tYs[0])hi=0;else if(y>=tYs[n])lo=n;else while(hi-lo>1){const m=lo+hi>>1;if(tYs[m]<y)lo=m;else hi=m}
+ const f=hi===lo?lo/n:(lo+(y-tYs[lo])/Math.max(1e-6,tYs[hi]-tYs[lo]))/n;tGoal=Math.max(tGoal,Math.min(1,f))};
+/* Ease the stroke toward its current target. */
+const tickThread=()=>{tAnim=0;const dlt=tGoal-tCur;if(Math.abs(dlt)<.0002)tCur=tGoal;else{tCur+=dlt*.12;tAnim=requestAnimationFrame(tickThread)}applyThread()};
+addEventListener('scroll',()=>{aimThread();if(!tAnim&&tGoal!==tCur)tAnim=requestAnimationFrame(tickThread)},{passive:true});
+const threadRO=new ResizeObserver(()=>{buildThread();if(!tAnim&&tGoal!==tCur)tAnim=requestAnimationFrame(tickThread)});threadRO.observe(main);
+}
+
+</script>
+<script>
+/* Reveal gallery images and the process section as they enter view. */
+document.documentElement.classList.add('mk-js');
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rv = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('#werke .reveal').forEach(el=>rv.observe(el));
+  const sec = document.getElementById('entstehung');
+  if(!sec) return;
+  if(reduce || !('IntersectionObserver' in window)){ sec.classList.add('mk-in'); return; }
+  const mo = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sec.classList.add('mk-in');mo.disconnect()}}),{threshold:.2});
+  mo.observe(sec);
+})();
+</script>
+</body>
+</html>
