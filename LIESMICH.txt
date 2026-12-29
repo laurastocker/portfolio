@@ -1,5 +1,46 @@
-WEBSITE "DIE LEINWAND"
+Anleitung für deine Website (GitHub Pages)
 
-So oeffnest du ihn unter Windows:
-1. ZIP-Datei rechtsklicken und "Alle extrahieren..." waehlen.
-2. Im entpackten Ordner "Website-Entwurf.html" doppelklicken. Die Seite oeffnet sich im Browser (Edge, Chrome oder Firefox).
+
+
+Dateien und Ordner:
+
+- index.html      -> Hauptseite (Texte, Aufbau und Design/CSS)
+
+- images/         -> Alle Bilder der Website
+
+
+
+Bilder hinzufügen oder tauschen:
+
+1. Bild in den Ordner images/ hochladen (am besten .webp oder komprimiertes .jpg/.png).
+
+2. Dateiname nur klein schreiben, keine Leerzeichen, keine Umlaute (z. B. foto-1.webp statt Foto 1.JPG).
+
+3. In der index.html den Namen anpassen:
+
+   <img src="./images/dateiname.webp" alt="Beschreibung" loading="lazy">
+
+ 
+
+
+
+Texte oder Design ändern:
+
+1. Auf GitHub die Datei index.html öffnen.
+
+2. Rechts oben auf das Stift-Symbol (Edit) klicken.
+
+3. Text (oder CSS im <style>-Bereich) ändern und mit "Commit changes" speichern.
+
+
+
+Website aktualisieren / aktivieren:
+
+- Nach dem Speichern dauert es 1 bis 2 Minuten, bis die Änderung online ist.
+
+- Falls du das Projekt auf deinen eigenen Account umziehst:
+
+  Settings -> Pages -> Branch auf "main" und Ordner auf "/ (root)" stellen -> Save.
+
+
+
